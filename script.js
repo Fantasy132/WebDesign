@@ -10,7 +10,7 @@ form.addEventListener("submit", function (e) {
   const isRequiredValid = checkRequired([username, email, password, confirmPassword]);
   let isFormValid = isRequiredValid;
 
-  // 修改：始终检查密码是否匹配，无论其他字段是否有效
+  // 始终检查密码是否匹配，无论其他字段是否有效
   const isPasswordsMatch = checkPasswordsMatch(password, confirmPassword);
   
   if (isRequiredValid) {
@@ -24,7 +24,8 @@ form.addEventListener("submit", function (e) {
     isFormValid = isPasswordsMatch;
   }
 
-  if (isFormValid) {
+  // 修改：确保所有四个字段都不为空才能注册成功
+  if (isFormValid && username.value && email.value && password.value && confirmPassword.value) {
     alert("Registration successful!");
     form.reset(); 
     // 修改：注册成功后将表单控件恢复为默认状态而不是绿色
